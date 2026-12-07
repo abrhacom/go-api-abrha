@@ -16,7 +16,8 @@ func TestRegions_List(t *testing.T) {
 		fmt.Fprint(w, `{
 			"regions": [
 				{
-					"slug": "1"
+					"slug": "1",
+					"network_port_speed": "1Gbps"
 				},
 				{
 					"slug": "2"
@@ -33,7 +34,7 @@ func TestRegions_List(t *testing.T) {
 		t.Errorf("Regions.List returned error: %v", err)
 	}
 
-	expectedRegions := []Region{{Slug: "1"}, {Slug: "2"}}
+	expectedRegions := []Region{{Slug: "1", NetworkPortSpeed: "1Gbps"}, {Slug: "2"}}
 	if !reflect.DeepEqual(regions, expectedRegions) {
 		t.Errorf("Regions.List returned regions %+v, expected %+v", regions, expectedRegions)
 	}
@@ -94,14 +95,15 @@ func TestRegions_RetrievePageByNumber(t *testing.T) {
 
 func TestRegion_String(t *testing.T) {
 	region := &Region{
-		Slug:      "region",
-		Name:      "Region",
-		Sizes:     []string{"1", "2"},
-		Available: true,
+		Slug:             "region",
+		Name:             "Region",
+		Sizes:            []string{"1", "2"},
+		Available:        true,
+		NetworkPortSpeed: "1Gbps",
 	}
 
 	stringified := region.String()
-	expected := `go_api_abrha.Region{Slug:"region", Name:"Region", Sizes:["1" "2"], Available:true}`
+	expected := `go_api_abrha.Region{Slug:"region", Name:"Region", Sizes:["1" "2"], Available:true, NetworkPortSpeed:"1Gbps"}`
 	if expected != stringified {
 		t.Errorf("Region.String returned %+v, expected %+v", stringified, expected)
 	}

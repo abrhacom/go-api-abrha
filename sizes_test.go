@@ -13,16 +13,17 @@ func TestSizes_List(t *testing.T) {
 
 	expectedSizes := []Size{
 		{
-			Slug:         "s-1vcpu-1gb",
-			Memory:       1024,
-			Vcpus:        1,
-			Disk:         25,
-			PriceMonthly: 5,
-			PriceHourly:  0.00744,
-			Regions:      []string{"nyc1", "nyc2"},
-			Available:    true,
-			Transfer:     1,
-			Description:  "Basic",
+			Slug:             "s-1vcpu-1gb",
+			Memory:           1024,
+			Vcpus:            1,
+			Disk:             25,
+			PriceMonthly:     5,
+			PriceHourly:      0.00744,
+			Regions:          []string{"nyc1", "nyc2"},
+			Available:        true,
+			Transfer:         1,
+			Description:      "Basic",
+			NetworkPortSpeed: "1Gbps",
 			DiskInfo: []DiskInfo{
 				{
 					Type: "local",
@@ -110,6 +111,7 @@ func TestSizes_List(t *testing.T) {
 					],
 					"available": true,
 					"description": "Basic",
+					"network_port_speed": "1Gbps",
 					"disk_info": [
 						{
 							"type": "local",
@@ -255,20 +257,21 @@ func TestSizes_RetrievePageByNumber(t *testing.T) {
 
 func TestSize_String(t *testing.T) {
 	size := &Size{
-		Slug:         "slize",
-		Memory:       123,
-		Vcpus:        456,
-		Disk:         789,
-		PriceMonthly: 123,
-		PriceHourly:  456,
-		Regions:      []string{"1", "2"},
-		Available:    true,
-		Transfer:     789,
-		Description:  "Basic",
+		Slug:             "slize",
+		Memory:           123,
+		Vcpus:            456,
+		Disk:             789,
+		PriceMonthly:     123,
+		PriceHourly:      456,
+		Regions:          []string{"1", "2"},
+		Available:        true,
+		Transfer:         789,
+		Description:      "Basic",
+		NetworkPortSpeed: "1Gbps",
 	}
 
 	stringified := size.String()
-	expected := `go_api_abrha.Size{Slug:"slize", Memory:123, Vcpus:456, Disk:789, PriceMonthly:123, PriceHourly:456, Regions:["1" "2"], Available:true, Transfer:789, Description:"Basic"}`
+	expected := `go_api_abrha.Size{Slug:"slize", Memory:123, Vcpus:456, Disk:789, PriceMonthly:123, PriceHourly:456, Regions:["1" "2"], Available:true, Transfer:789, Description:"Basic", NetworkPortSpeed:"1Gbps"}`
 	if expected != stringified {
 		t.Errorf("Size.String returned %+v, expected %+v", stringified, expected)
 	}
