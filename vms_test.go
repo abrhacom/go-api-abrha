@@ -290,7 +290,7 @@ func TestVms_GetVm(t *testing.T) {
 
 	mux.HandleFunc("/api/public/v1/vms/12345", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
-		fmt.Fprint(w, `{"vm":{"id":"12345"}}`)
+		fmt.Fprint(w, `{"vm":{"id":"12345","network_port_speed":"1Gbps"}}`)
 	})
 
 	vms, _, err := client.Vms.Get(ctx, "12345")
@@ -298,7 +298,7 @@ func TestVms_GetVm(t *testing.T) {
 		t.Errorf("Vm.Get returned error: %v", err)
 	}
 
-	expected := &Vm{ID: "12345"}
+	expected := &Vm{ID: "12345", NetworkPortSpeed: "1Gbps"}
 	if !reflect.DeepEqual(vms, expected) {
 		t.Errorf("Vms.Get\n got=%#v\nwant=%#v", vms, expected)
 	}
@@ -319,9 +319,10 @@ func TestVms_Create(t *testing.T) {
 			{ID: "hello-im-another-volume"},
 			{Name: "should be ignored due to Name", ID: "aaa-111-bbb-222-ccc"},
 		},
-		Tags:    []string{"one", "two"},
-		VPCUUID: "880b7f98-f062-404d-b33c-458d545696f6",
-		Backups: true,
+		Tags:             []string{"one", "two"},
+		VPCUUID:          "880b7f98-f062-404d-b33c-458d545696f6",
+		NetworkPortSpeed: "1Gbps",
+		Backups:          true,
 		BackupPolicy: &VmBackupPolicyRequest{
 			Plan:    "weekly",
 			Weekday: "MON",
@@ -343,10 +344,11 @@ func TestVms_Create(t *testing.T) {
 				map[string]interface{}{"id": "hello-im-another-volume"},
 				map[string]interface{}{"id": "aaa-111-bbb-222-ccc"},
 			},
-			"tags":          []interface{}{"one", "two"},
-			"vpc_uuid":      "880b7f98-f062-404d-b33c-458d545696f6",
-			"backups":       true,
-			"backup_policy": map[string]interface{}{"plan": "weekly", "weekday": "MON", "hour": float64(0)},
+			"tags":               []interface{}{"one", "two"},
+			"vpc_uuid":           "880b7f98-f062-404d-b33c-458d545696f6",
+			"network_port_speed": "1Gbps",
+			"backups":            true,
+			"backup_policy":      map[string]interface{}{"plan": "weekly", "weekday": "MON", "hour": float64(0)},
 		}
 		jsonBlob := `
 {
@@ -609,8 +611,9 @@ func TestVms_CreateMultiple(t *testing.T) {
 		Image: VmCreateImage{
 			ID: 1,
 		},
-		Tags:    []string{"one", "two"},
-		VPCUUID: "880b7f98-f062-404d-b33c-458d545696f6",
+		Tags:             []string{"one", "two"},
+		VPCUUID:          "880b7f98-f062-404d-b33c-458d545696f6",
+		NetworkPortSpeed: "1Gbps",
 	}
 
 	mux.HandleFunc("/api/public/v1/vms", func(w http.ResponseWriter, r *http.Request) {
@@ -626,6 +629,7 @@ func TestVms_CreateMultiple(t *testing.T) {
 			"monitoring":         false,
 			"tags":               []interface{}{"one", "two"},
 			"vpc_uuid":           "880b7f98-f062-404d-b33c-458d545696f6",
+			"network_port_speed": "1Gbps",
 		}
 		jsonBlob := `
 {
